@@ -1,0 +1,17 @@
+{
+  "name": "The Good Drugs Network",
+  "short_name": "Good Drugs",
+  "description": "Podcasts, stories and conversations from The Good Drugs Network.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0d1017",
+  "theme_color": "#10131b",
+  "icons": [
+    {
+      "src": "assets/good-drugs-network-logo.jpg",
+      "sizes": "any",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10131b">
+  <meta name="description" content="The Good Drugs Network — podcasts, stories and conversations.">
+  <title>The Good Drugs Network</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/good-drugs-network-logo.jpg">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="The Good Drugs Network home">
+      <img src="assets/good-drugs-network-logo.jpg" alt="The Good Drugs Network logo">
+      <span><b>THE GOOD DRUGS</b><small>NETWORK</small></span>
+    </a>
+    <button id="installBtn" class="outline-btn" hidden>Install app</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">PODCASTS • STORIES • CONVERSATIONS</p>
+        <h1>Your network.<br><span>Your next listen.</span></h1>
+        <p>Watch full episodes, listen to the audio, and keep your favorites close.</p>
+        <a class="primary-btn" href="#episodes">Explore episodes</a>
+      </div>
+      <img class="hero-logo" src="assets/good-drugs-network-logo.jpg" alt="">
+    </section>
+
+    <nav class="tabs" aria-label="Episode filters">
+      <button class="tab active" data-filter="all">All episodes</button>
+      <button class="tab" data-filter="video">Watch</button>
+      <button class="tab" data-filter="audio">Listen</button>
+      <button class="tab" data-filter="saved">Saved</button>
+    </nav>
+
+    <section id="episodes" class="content-section">
+      <div class="section-heading">
+        <div><p class="eyebrow">THE LIBRARY</p><h2>Latest episodes</h2></div>
+        <span id="episodeCount" class="count">0 episodes</span>
+      </div>
+      <div id="episodeGrid" class="episode-grid">
+        <div class="empty-state">
+          <div class="empty-icon">▶</div>
+          <h3>Your first episode goes here</h3>
+          <p>Use the creator area below to add an audio or video episode to this preview.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="creator-panel" id="creator">
+      <div class="section-heading">
+        <div><p class="eyebrow">CREATOR TOOLS • THIS DEVICE ONLY</p><h2>Add an episode</h2></div>
+        <span class="private-tag">Preview dashboard</span>
+      </div>
+      <p class="notice">This starter version saves uploaded media in this browser on this device. It is not yet a shared online library. We will connect secure cloud storage before inviting listeners.</p>
+      <form id="episodeForm">
+        <label>Episode title<input id="title" required maxlength="100" placeholder="Enter episode title"></label>
+        <label>Episode description<textarea id="description" rows="3" maxlength="500" placeholder="What is this episode about?"></textarea></label>
+        <div class="upload-grid">
+          <label class="file-field">Audio version <small>MP3, M4A, WAV, etc.</small><input id="audioFile" type="file" accept="audio/*"></label>
+          <label class="file-field">Video version <small>MP4, MOV, etc.</small><input id="videoFile" type="file" accept="video/*"></label>
+        </div>
+        <p class="form-help">Add at least one version. Large video files may exceed your browser's available storage.</p>
+        <button class="primary-btn" type="submit">Save episode to this device</button>
+        <p id="formMessage" class="form-message" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer><img src="assets/good-drugs-network-logo.jpg" alt=""><div><b>THE GOOD DRUGS NETWORK</b><small>SAVE OUR CHILDREN.</small></div><span>© <span id="year"></span></span></footer>
+
+  <dialog id="playerDialog">
+    <div class="dialog-head"><div><p class="eyebrow">NOW PLAYING</p><h2 id="playerTitle"></h2></div><button id="closePlayer" class="close-btn" aria-label="Close">×</button></div>
+    <p id="playerDescription" class="player-description"></p>
+    <video id="videoPlayer" controls playsinline hidden></video>
+    <audio id="audioPlayer" controls hidden></audio>
+    <div class="player-actions"><a id="downloadLink" class="outline-btn" download>Download file</a><button id="saveBtn" class="outline-btn">Save for offline</button></div>
+    <p id="playerMessage" class="form-help"></p>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
